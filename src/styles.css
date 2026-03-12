@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+
+body {
+  cursor: url('/paleta.ico') 0 32, auto;
+  background-image: url('/fondo.jpg');
+} 
+
+a, button {
+  cursor: url('/martillo.ico') 16 0, pointer;
+}
+
+.luxurious-roman-regular {
+  font-family: "Luxurious Roman", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.lobster-regular {
+  font-family: "Lobster", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}

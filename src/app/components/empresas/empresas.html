@@ -1,0 +1,138 @@
+<div class="container">
+  <h2>Directorio de Empresas de Construcción</h2>
+
+  @if (authService.estaAutenticado() && !editando()) {
+    <div class="admin-actions">
+      <button mat-raised-button color="accent" (click)="prepararNueva()">
+        <mat-icon>add</mat-icon> Añadir Nueva Empresa
+      </button>
+    </div>
+  }
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Buscar por nombre o especialidad...</mat-label>
+    <input matInput (input)="filtrar($event)" placeholder="Ej: Hormigón">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="layout">
+    <table mat-table [dataSource]="empresasFiltradas()" class="mat-elevation-z2">
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef> Empresa </th>
+        <td mat-cell *matCellDef="let e"> {{e.nombre}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="tipo">
+        <th mat-header-cell *matHeaderCellDef> Tipo </th>
+        <td mat-cell *matCellDef="let e"> 
+          <span class="badge" [ngClass]="e.tipo">{{e.tipo}}</span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['nombre', 'tipo']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['nombre', 'tipo'];" 
+          (click)="seleccionar(row)"
+          [class.selected]="empresaSeleccionada()?.id === row.id">
+      </tr>
+    </table>
+
+    <div class="detail-container">
+      
+      @if (editando()) {
+        <mat-card class="detalle-card mat-elevation-z4" [formGroup]="empresaForm">
+          <mat-card-header>
+            <mat-card-title>{{ empresaForm.value.id ? 'Editar' : 'Nueva' }} Empresa</mat-card-title>
+          </mat-card-header>
+          
+          <mat-card-content class="form-grid">
+            <mat-form-field appearance="fill">
+              <mat-label>Nombre de la Empresa</mat-label>
+              <input matInput formControlName="nombre">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Tipo</mat-label>
+              <mat-select formControlName="tipo">
+                <mat-option value="Constructora">Constructora</mat-option>
+                <mat-option value="Subcontrata">Subcontrata</mat-option>
+                <mat-option value="Suministros">Suministros</mat-option>
+                <mat-option value="Servicios Técnicos">Servicios Técnicos</mat-option>
+                <mat-option value="Otros">Otros</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Especialidad</mat-label>
+              <input matInput formControlName="especialidad">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Teléfono</mat-label>
+              <input matInput formControlName="telefono">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Email</mat-label>
+              <input matInput formControlName="email" type="email">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Sitio Web</mat-label>
+              <input matInput formControlName="web" placeholder="https://...">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Notas adicionales</mat-label>
+              <textarea matInput formControlName="notas" rows="3"></textarea>
+            </mat-form-field>
+          </mat-card-content>
+
+          <mat-card-actions align="end">
+            <button mat-button (click)="cancelarEdicion()">Cancelar</button>
+            <button mat-raised-button color="primary" 
+                    (click)="guardar()" 
+                    [disabled]="empresaForm.invalid">
+              <mat-icon>save</mat-icon> Guardar
+            </button>
+          </mat-card-actions>
+        </mat-card>
+
+      } @else if (empresaSeleccionada(); as empresa) {
+        <mat-card class="detalle-card mat-elevation-z4">
+          <mat-card-header>
+            <div mat-card-avatar class="tipo-icon">🏗️</div>
+            <mat-card-title>{{empresa.nombre}}</mat-card-title>
+            <mat-card-subtitle>{{empresa.especialidad}}</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <hr>
+            <p><strong><mat-icon>phone</mat-icon></strong> {{empresa.telefono || 'No disponible'}}</p>
+            <p><strong><mat-icon>email</mat-icon></strong> {{empresa.email || 'No disponible'}}</p>
+            @if (empresa.web) {
+              <p><strong><mat-icon>language</mat-icon></strong> <a [href]="empresa.web" target="_blank">Visitar Web</a></p>
+            }
+            <div class="notas-box">
+              <strong>Notas:</strong>
+              <p>{{empresa.notas || 'Sin observaciones adicionales.'}}</p>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions align="end">
+            @if (authService.estaAutenticado()) {
+              <button mat-fab extended color="primary" (click)="activarEdicion()">
+                <mat-icon>edit</mat-icon> Editar Empresa
+              </button>
+            }
+          </mat-card-actions>
+        </mat-card>
+
+      } @else {
+        <div class="placeholder">
+          <mat-icon>business</mat-icon>
+          <p>Selecciona una empresa o añade una nueva para gestionar el directorio.</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<p>admin-mensajes works!</p>
+
+<div class="admin-container">
+  <div class="admin-header">
+    <h1>Panel de Mensajes - ProyectoCele</h1>
+    <button class="btn-logout" (click)="salir()">
+      <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+    </button>
+  </div>
+
+  <div class="search-bar">
+    <i class="bi bi-search"></i>
+    <input 
+      type="text" 
+      [(ngModel)]="filtroTexto" 
+      placeholder="Buscar por nombre, email o contenido...">
+  </div>
+
+  @if (cargando) {
+    <div class="loader"><i class="bi bi-arrow-clockwise spin"></i> Cargando...</div>
+  } @else {
+    @if (mensajesFiltrados.length > 0) {
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Mensaje</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of mensajesFiltrados; track m.id) {
+            <tr>
+              <td>{{ m.fecha_registro | date:'short' }}</td>
+              <td><strong>{{ m.nombre }}</strong></td>
+              <td>{{ m.email }}</td>
+              <td class="mensaje-cell">{{ m.mensaje }}</td>
+              <td>
+                <button class="btn-borrar" (click)="eliminar(m.id)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="no-mensajes">
+        <i class="bi bi-search"></i>
+        <p>No se encontraron mensajes que coincidan con "{{ filtroTexto }}"</p>
+      </div>
+    }
+  }
+</div>

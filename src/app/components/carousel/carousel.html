@@ -1,0 +1,23 @@
+<div class="carousel-wrapper">
+  @if (showLeftBtn()) {
+    <button class="nav-btn prev" (click)="scroll(carousel, -1)">&#10094;</button>
+  }
+
+  <div class="carousel-container" #carousel (scroll)="checkScroll(carousel)">
+    @for (item of items(); track item.id) {
+      <div class="carousel-item">
+        <div class="img-wrapper">
+          <img [src]="item.imageUrl" [alt]="item.titulo" loading="lazy">
+        </div>
+        <div class="info">
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.descripcion }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (showRightBtn()) {
+    <button class="nav-btn next" (click)="scroll(carousel, 1)">&#10095;</button>
+  }
+</div>

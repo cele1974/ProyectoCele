@@ -1,0 +1,13 @@
+.cita {
+    text-align: right;
+    color:black;
+    font-style: italic;
+    font-size: 15px;
+    border-style: solid;
+    border-color: grey;
+    padding: 10px;
+    font-family: "Lobster";
+    width: fit-content;
+    white-space: pre-line; /* línea para que reconozca \n como salto de línea */
+    margin-left: auto;
+}

@@ -1,0 +1,64 @@
+
+<div class="contacto-wrapper">
+  <div class="contacto-container">
+    
+    <div class="info-column">
+      <h2>¡Hablemos!</h2>
+      <p>Estamos listos para dar vida a tus ideas en <strong>ProyectoCele</strong>.</p>
+      
+      <div class="datos-contacto">
+        <div class="item">
+          <i class="bi bi-geo-alt"></i> 
+          <span>Valencia, España</span>
+        </div>
+        <div class="item">
+          <i class="bi bi-envelope"></i> 
+          <span>info@proyectocele.com</span>
+        </div>
+      </div>
+
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" class="icon facebook" title="Facebook">
+          <i class="bi bi-facebook"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank" class="icon twitter" title="Twitter/X">
+          <i class="bi bi-twitter-x"></i>
+        </a>
+        <a href="https://wa.me/tu-numero" target="_blank" class="icon whatsapp" title="WhatsApp">
+          <i class="bi bi-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+    
+    <div class="toast-container" [class.show]="mostrarToast" [class.error]="huboError">
+        <div class="toast-content">
+            <i class="bi" [ngClass]="huboError ? 'bi-exclamation-triangle' : 'bi-check-circle-fill'"></i>
+            <span>{{ mensajeToast }}</span>
+        </div>
+    </div>
+
+    <div class="form-column">
+      <form [formGroup]="contactoForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+            <label>Nombre</label>
+            <input type="text" formControlName="nombre">
+        </div>
+  
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" formControlName="email">
+        </div>
+  
+        <div class="input-group">
+            <label>Mensaje</label>
+            <textarea formControlName="mensaje" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar" [disabled]="contactoForm.invalid || enviando">
+            {{ enviando ? 'Enviando...' : 'Enviar Mensaje' }}
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>

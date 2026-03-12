@@ -1,0 +1,52 @@
+.header00 {
+    color:darkgreen; 
+    font-size: 40px;
+    margin: 5px;
+    padding: 25px;
+    border-style: ridge;
+    border-color: black;
+    border-width: 20px;
+    font-family: "Luxurious Roman";
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav00 {
+    display:inline-flex;
+    color: purple;
+    font-size: 20px;
+    margin: 10px;
+    padding: 10px;
+    border-style: ridge;
+    border-color:grey;
+    border-width: 10px;
+}
+
+.marcoNav {
+    padding: 15px;
+    margin: 10px;
+    border-style: solid;
+    border-radius: 15px;
+    border-color: black;
+    background-color: bisque;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    color: chartreuse;
+    background-color: black;
+}
+
+.raiz {
+    text-align: center;
+    margin: 10px;
+    padding: 25px;
+    border-style: ridge;
+    border-color: chocolate;
+    border-width: 20px;
+}
+

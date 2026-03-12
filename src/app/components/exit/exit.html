@@ -1,0 +1,32 @@
+<div style="text-align: left;"> 
+<button matButton [matMenuTriggerFor]="exit">Recomendaciones para salir de categoría</button>
+<mat-menu #exit="matMenu">
+  <button mat-menu-item [matMenuTriggerFor]="youtube">Youtube</button>
+  <button mat-menu-item [matMenuTriggerFor]="webs">Webs de interés</button>
+</mat-menu>
+
+<mat-menu #youtube="matMenu">
+  <button mat-menu-item (click)="goToUrl('https://www.youtube.com/@PauMJust')">
+    DECONSTRUYENDO EL CINE |<br> Todo sobre la arquitectura de tus pelis</button>
+  <button mat-menu-item (click)="goToUrl('https://www.youtube.com/@eugeniomonesma-documentales')">
+    DOCUMENTALES ETNOGRÁFICOS | Eugenio Monesma</button>
+  <button mat-menu-item (click)="goToUrl('https://www.youtube.com/@MATERIALESDECONSTRUCCI%C3%93N')">
+    MATERIALES DE CONSTRUCCIÓN | Curso para estudiantes de Edificación, Arquitectura e Ingeniería</button>
+  <button mat-menu-item (click)="goToUrl('https://www.youtube.com/@MartinCipoletta')">
+    CURSO DE AUTOCAD |<br> Martín Cipoletta</button>
+</mat-menu>
+
+<mat-menu #webs="matMenu">
+  <button mat-menu-item (click)="goToUrl('https://www.wga.hu/')">
+    THE WEB GALLERY OF ART |<br> Virtual museum and searchable database of European fine arts, decorative arts and architecture</button>
+  <button mat-menu-item (click)="goToUrl('https://www.arquitecturaydiseno.es/')">
+    ARQUITECTURA Y DISEÑO |<br> Últimas tendencias en arquitectura, interiorismo y diseño</button>
+  <button mat-menu-item (click)="goToUrl('https://www.hispalyt.es/es')">
+    HISPALYT |<br>Asociación Española de Fabricantes de Ladrillos y Tejas de Arcilla Cocida</button>
+  <button mat-menu-item (click)="goToUrl('https://www.aenor.com/')">
+    GRUPO AENOR |<br>Líder en certificación, servicios de inspección, formación, normas, ensayos y proyectos internacionales</button>
+  <button mat-menu-item>xxx</button>
+  <button mat-menu-item>xxx</button>
+  <button mat-menu-item>xxx</button>
+</mat-menu>
+</div>

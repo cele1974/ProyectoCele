@@ -1,0 +1,94 @@
+.admin-container { padding: 40px; background: #f8f9fa; min-height: 100vh; }
+.tabla-admin { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.tabla-admin th { background: #2c3e50; color: white; padding: 15px; text-align: left; }
+.tabla-admin td { padding: 15px; border-bottom: 1px solid #eee; }
+.mensaje-cell { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn-borrar { background: #ff4757; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+.btn-borrar:hover { background: #ff6b81; }
+
+.loader {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2rem;
+  color: #2c3e50;
+}
+
+.spin {
+  display: inline-block;
+  animation: rotation 2s infinite linear;
+}
+
+@keyframes rotation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(359deg); }
+}
+
+.no-mensajes {
+  text-align: center;
+  padding: 100px;
+  color: #7f8c8d;
+}
+
+.no-mensajes i {
+  font-size: 3rem;
+  display: block;
+}
+
+.search-bar {
+  position: relative;
+  margin-bottom: 25px;
+  max-width: 500px;
+}
+
+.search-bar i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f8c8d;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  border: 2px solid #ddd;
+  border-radius: 25px;
+  outline: none;
+  transition: all 0.3s;
+  font-size: 1rem;
+}
+
+.search-bar input:focus {
+  border-color: #2c3e50;
+  box-shadow: 0 0 8px rgba(44, 62, 80, 0.1);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.btn-logout {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s ease;
+}
+
+.btn-logout:hover {
+  background-color: #c0392b;
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.2);
+}
+
+.btn-logout i {
+  font-size: 1.2rem;
+}

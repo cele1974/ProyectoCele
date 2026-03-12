@@ -1,0 +1,31 @@
+<div class="login-screen">
+  <div class="login-card">
+    <div class="login-header">
+      <i class="bi bi-shield-lock-fill"></i>
+      <h2>Acceso Admin</h2>
+      <p>ProyectoCele</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="input-group">
+        <label>Usuario</label>
+        <input type="text" [(ngModel)]="usuario" name="usuario" required placeholder="Tu usuario">
+      </div>
+
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" [(ngModel)]="password" name="password" required placeholder="••••••••">
+      </div>
+
+      @if (errorLogin) {
+        <div class="error-msg">
+          <i class="bi bi-exclamation-circle"></i> Credenciales incorrectas
+        </div>
+      }
+
+      <button type="submit" [disabled]="cargando || !usuario || !password">
+        {{ cargando ? 'Verificando...' : 'Entrar' }}
+      </button>
+    </form>
+  </div>
+</div>
